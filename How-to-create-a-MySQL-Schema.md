@@ -16,10 +16,6 @@ This article describes how to create a database schema in MySQL database. In thi
 
 ![Create Database Schema In MySQL Step4](https://github.com/musibs/spring-boot-in-practice/blob/master/wiki/Figure4CreateDbSchmeaInMySQLStep4.png)
 
-
-***
-
-
 You can now use this schema to create the tables or specify in the connection URL. 
 
 
