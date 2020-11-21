@@ -8,13 +8,14 @@ To demonstrate this with an example, we'll use the Course-Tracker example we hav
 
 ## @Embeddable and @EmbeddedId 
 
-The @Embeddable annotation on a class represents the class as a composite primary key. This key is then embedded in the entity class as the composite primary key by using the @EmbeddedId annotation on a field of the @Embeddable type.
+The _@Embeddable_ annotation on a class represents the class as a composite primary key. This key is then embedded in the entity class as the composite primary key by using the _@EmbeddedId_ annotation on a field of the _@Embeddable_ type.
 
 ## Example
 
-Let us create the CourseId class consists of id and name.
+Let us create the _CourseId _class consists of _id _and _name_.
 
-`package com.manning.sbip.ch03.model;
+```java
+package com.manning.sbip.ch03.model;
 
 import javax.persistence.*;
 import java.io.Serializable;
@@ -36,4 +37,134 @@ public class CourseId implements Serializable {
         this.name = name;
     }
 }
-`
+```
+Notice that this class implements the _Serializable_ interface and is annotated with _@Embeddable_ annotation
+
+The next change you'll perform is to include the CourseId class the composite key in the Course class:
+
+```java
+package com.manning.sbip.ch03.model;
+
+
+import javax.persistence.*;
+import java.util.Objects;
+
+@Entity
+@Table(name = "COURSES")
+public class Course {
+
+    @EmbeddedId
+    private CourseId courseId;
+
+    @Column(name = "CATEGORY")
+    private String category;
+
+    @Column(name = "RATING")
+    private int rating;
+
+    @Column(name = "DESCRIPTION")
+    private String description;
+
+    public Course() {}
+
+    public Course(CourseId courseId, String category, int rating, String description) {
+        this.courseId = courseId;
+        this.category = category;
+        this.rating = rating;
+        this.description = description;
+    }
+
+    public CourseId getCourseId() {
+        return courseId;
+    }
+
+    public void setCourseId(CourseId courseId) {
+        this.courseId = courseId;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public int getRating() {
+        return rating;
+    }
+
+    public void setRating(int rating) {
+        this.rating = rating;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Course)) return false;
+        Course course = (Course) o;
+        return rating == course.rating &&
+                Objects.equals(courseId, course.courseId) &&
+                Objects.equals(category, course.category) &&
+                Objects.equals(description, course.description);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(courseId, category, rating, description);
+    }
+}
+```
+
+Since the ID type has changed, you need to update the CourseReposiory as well:
+
+```java
+package com.manning.sbip.ch03.repository;
+
+import com.manning.sbip.ch03.model.Course;
+import com.manning.sbip.ch03.model.CourseId;
+import org.springframework.data.repository.CrudRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface CourseRepository extends CrudRepository<Course, CourseId> {
+}
+
+```
+Let us now write a unit test to validate the changes:
+
+```java
+package com.manning.sbip.ch03;
+
+import com.manning.sbip.ch03.model.Course;
+import com.manning.sbip.ch03.model.CourseId;
+import com.manning.sbip.ch03.repository.CourseRepository;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+@SpringBootTest
+class CourseTrackerSpringBootApplicationTests {
+
+    @Autowired
+    private CourseRepository courseRepository;
+
+    @Test
+    public void givenCreateCourseWhenLoadTheCourseThenExpectSameCourse() {
+        CourseId courseId = new CourseId(1, "Rapid Spring Boot Application Development");
+        Course course = new Course(courseId, "Spring", 4, "'Spring Boot gives all the power of the Spring Framework without all of the complexities");
+        courseRepository.save(course);
+        assertThat(courseRepository.findById(courseId).get()).isEqualTo(course);
+    }
+}
+``` 
