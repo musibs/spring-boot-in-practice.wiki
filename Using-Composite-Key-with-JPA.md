@@ -12,7 +12,7 @@ The _@Embeddable_ annotation on a class represents the class as a composite prim
 
 ## Example
 
-Let us create the _CourseId _class consists of _id _and _name_.
+Let us create the _CourseId_ class consists of _id_ and _name_.
 
 ```java
 package com.manning.sbip.ch03.model;
@@ -168,3 +168,5 @@ class CourseTrackerSpringBootApplicationTests {
     }
 }
 ``` 
+
+If you execute the test case, you'll see it works fine.
