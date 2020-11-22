@@ -37,5 +37,7 @@ However, there is no concept of a schema in MongoDB. It primarily uses the conce
 * **Field:** A field is key in a document. In SQL terminology, this is similar to a column in a database table.
 * **Embedded Document:** An embedded document is the joining of multiple documents. In SQL terminology, this is similar to joining several database tables
 
+***
+## Read More
 Read how to use MongoDB [here](https://levelup.gitconnected.com/a-beginners-guide-to-mongodb-9a321226544)
 
