@@ -4,6 +4,8 @@ In this article, we'll learn to write tests with Spring Boot. Traditionally we h
 
 In this article, we'll focus on writing tests in a Spring Boot application. You'll explore the _spring-boot-starter-test_ dependency and see how it assists you to write test cases in a Spring Boot application.
 
+### if you would like to know more about testing, and the best practices, please refer to [this](https://martinfowler.com/testing/) link.
+
 ## Project Set up
 
 To write tests in a Spring Boot application, you need the following Maven dependency in your application:
@@ -158,6 +160,9 @@ The important annotation to note here is ```@SpringBootTest```.
 
 Before proceeding further on the technicalities of testing with Spring Boot, and how things works, let us understand the difference between the Unit test and the Integration test:
 
-1. **Unit Test:** A Unit test typically focuses on a _unit _of the code. It is mostly limited to a method or to a set of methods in a class
+* **Unit Test:** A Unit test typically focuses on a _unit _of the code. It is mostly limited to a method or to a set of methods in a class
+* **Integration Test:** An Integration test generally targets a specific feature of the application which often includes a set of classes that supports the feature 
 
-2. **Integration Test:** An Integration test generally targets a specific feature of the application which often includes a set of classes that supports the feature 
+## Understanding @SpringBootTest
+
+Spring Boot provides this annotation which can be used to create an ApplicationContext instance that contains all beans to perform the integration test. Typically 
