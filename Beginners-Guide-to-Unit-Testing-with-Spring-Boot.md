@@ -154,9 +154,10 @@ class CourseTrackerSpringBootApplicationTests {
 
 The important annotation to note here is ```@SpringBootTest```. 
 
-## Unit test vs Integration Test
+## Unit Test vs Integration Test
 
 Before proceeding further on the technicalities of testing with Spring Boot, and how things works, let us understand the difference between the Unit test and the Integration test:
 
-*** Unit Test:** A Unit test typically focuses on a _unit _of the code. It is mostly limited to a method or to a set of methods in a class
-*** Integration Test:** An Integration test generally targets a specific feature of the application which often includes a set of classes that supports the feature 
+1. **Unit Test:** A Unit test typically focuses on a _unit _of the code. It is mostly limited to a method or to a set of methods in a class
+
+2. **Integration Test:** An Integration test generally targets a specific feature of the application which often includes a set of classes that supports the feature 
