@@ -22,7 +22,7 @@ Post-installation, we should be viewing the following screen:-
 Img 4
 
 ## Configure Lombok in Intellij IDEA
-Lombok uses the Java annotation processing tool (APT) to process the annotations. However, in IDEA annotation processing is not enabled by default and requires to be configured.
+Lombok uses the Java Annotation Processing Tool (APT) to process the annotations. However, in IDEA annotation processing is not enabled by default and requires to be configured.
 Create a new maven project in IDEA and do the following:-
 1. Browse to Settings > Build, Execution, Deployment > Compiler > Annotation Processors and select your project
 2. Do the following:-
