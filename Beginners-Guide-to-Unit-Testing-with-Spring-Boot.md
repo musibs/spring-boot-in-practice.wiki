@@ -165,4 +165,6 @@ Before proceeding further on the technicalities of testing with Spring Boot, and
 
 ## Understanding @SpringBootTest
 
-Spring Boot provides this annotation which can be used to create an ApplicationContext instance that contains all beans to perform the integration test. Typically, a unit test should be short and finish its execution quickly. Thus, if you are testing only a unit of your code, it is recommended to use mocking libraries to mock and perform the test. Using ```@SpringBootTest``` can lead to long-running test cases as it creates the ```ApplicationContext``` and typically perform several other additional activities (e.g. Register a ```TestRestTemplate```, or a ```WebTestClient```) and to prepare the environment for integration testing. 
+Spring Boot provides this annotation which can be used to create an ```ApplicationContext``` instance that contains all beans to perform the integration test.
+
+In general, a unit test should be short and finish its execution quickly. Thus, if you are testing only a unit of your code, it is recommended to use mocking libraries to mock and perform the test. Using ```@SpringBootTest``` can lead to long-running test cases as it creates the ```ApplicationContext``` and perform several other additional activities (e.g. Register a ```TestRestTemplate```, or a ```WebTestClient```) to prepare the environment for integration testing. 
