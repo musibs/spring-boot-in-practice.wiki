@@ -36,9 +36,11 @@ Click Lombok. And then click Install and then click Restart IDE. This will insta
 Now that we have installed Lombok, we need to add lombok.jar in our classpath. We will use Lombok maven dependency in our maven project. In case you want to continue with a traditional Java project, add lombok.jar in the classpath. In this article, we will use Maven.
 Create a new maven project and add the following dependency:-
 
-`<dependency>
+```xml
+<dependency>
 <groupId>org.projectlombok</groupId>
 <artifactId>lombok</artifactId>
 <version>1.18.10</version>
 <scope>provided</scope>
-</dependency>`
+</dependency>
+```
