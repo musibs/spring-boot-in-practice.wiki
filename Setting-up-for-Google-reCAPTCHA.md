@@ -1,8 +1,8 @@
 Setting up for Google reCAPTCHA is easy. Following are the steps:
 
-1. Head over to the [Google reCAPTCHA admin URL](https://www.google.com/recaptcha/admin) and log in to your Gmail account
-2. Fill in the details as shown below: 
-![Google reCAPTCHA Setup Step 1](https://github.com/musibs/spring-boot-in-practice/blob/master/wiki/images/ch04/reCaptchaSetup01.png)
-3. Copy the key details as shown below. For security reasons, these key details are not shown in the image:
-![Google reCAPTCHA Set up Step 2](https://github.com/musibs/spring-boot-in-practice/blob/master/wiki/images/ch04/reCaptchaSetup02.png)
+* Head over to the [Google reCAPTCHA admin URL](https://www.google.com/recaptcha/admin) and log in to your Gmail account
+* Fill in the details as shown below: 
+* ![Google reCAPTCHA Setup Step 1](https://github.com/musibs/spring-boot-in-practice/blob/master/wiki/images/ch04/reCaptchaSetup01.png)
+* Copy the key details as shown below. For security reasons, these key details are not shown in the image:
+* ![Google reCAPTCHA Set up Step 2](https://github.com/musibs/spring-boot-in-practice/blob/master/wiki/images/ch04/reCaptchaSetup02.png)
  
